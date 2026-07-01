@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Saylani Brand Colors */
+    --saylani-green: #67B437;
+    --saylani-green-dark: #4f8c28;
+    --saylani-green-light: #e8f5dc;
+    --saylani-accent: #0B5ED7;
+
+    /* Semantic tokens */
+    --background: 210 40% 98%;
+    --foreground: 220 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 12%;
+    --primary: 95 52% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 95 30% 93%;
+    --secondary-foreground: 95 52% 30%;
+    --muted: 210 30% 95%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 95 30% 90%;
+    --accent-foreground: 95 52% 30%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 95 52% 46%;
+    --radius: 0.625rem;
+
+    /* Extended semantic colors */
+    --success: 95 52% 46%;
+    --success-foreground: 0 0% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 98%;
+
+    /* Chart colors */
+    --chart-1: 95 52% 46%;
+    --chart-2: 210 89% 55%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 0 84% 60%;
+    --chart-5: 270 65% 60%;
+
+    /* Sidebar — white & clean */
+    --sidebar-bg: 0 0% 100%;
+    --sidebar-fg: 220 25% 20%;
+    --sidebar-muted: 215 16% 52%;
+    --sidebar-active-bg: 95 52% 46%;
+    --sidebar-active-fg: 0 0% 100%;
+    --sidebar-hover-bg: 95 30% 93%;
+    --sidebar-hover-fg: 95 52% 30%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 64px;
+    --header-height: 60px;
+  }
+
+  .dark {
+    --background: 220 25% 7%;
+    --foreground: 210 40% 95%;
+    --card: 220 25% 9%;
+    --card-foreground: 210 40% 95%;
+    --popover: 220 25% 9%;
+    --popover-foreground: 210 40% 95%;
+    --primary: 95 52% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 25% 15%;
+    --secondary-foreground: 210 40% 90%;
+    --muted: 220 25% 14%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 220 25% 15%;
+    --accent-foreground: 210 40% 90%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 25% 16%;
+    --input: 220 25% 16%;
+    --ring: 95 52% 46%;
+
+    --sidebar-bg: 220 25% 8%;
+    --sidebar-fg: 210 40% 88%;
+    --sidebar-muted: 215 16% 50%;
+    --sidebar-active-bg: 95 52% 40%;
+    --sidebar-active-fg: 0 0% 100%;
+    --sidebar-hover-bg: 220 25% 14%;
+    --sidebar-hover-fg: 95 52% 65%;
+    --sidebar-border: 220 25% 14%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; }
+}
+
+@layer components {
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer;
+  }
+
+  .premium-card {
+    @apply bg-card border border-border rounded-xl shadow-sm;
+  }
+
+  .badge-status {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .table-row-hover {
+    @apply hover:bg-muted/40 transition-colors duration-100;
+  }
+
+  .input-field {
+    @apply flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 transition-colors;
+  }
+
+  .btn-primary {
+    @apply flex items-center gap-2 h-9 px-4 rounded-lg text-sm font-medium transition-all text-white;
+    background-color: #67B437;
+  }
+
+  .btn-primary:hover {
+    background-color: #4f8c28;
+  }
+
+  .btn-outline {
+    @apply flex items-center gap-2 h-9 px-3 border border-border text-muted-foreground hover:text-foreground hover:bg-muted text-sm rounded-lg transition-colors;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.4); }
+
+/* Skeleton animation */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--muted-foreground) / 0.08) 50%, hsl(var(--muted)) 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Focus ring */
+[data-focus-visible] { @apply outline-none ring-2 ring-ring ring-offset-2; }
+
+/* Glass effect */
+.glass {
+  backdrop-filter: blur(12px) saturate(180%);
+  background-color: hsl(var(--background) / 0.85);
+  border: 1px solid hsl(var(--border) / 0.6);
+}
+
+/* Saylani green utilities */
+.text-saylani { color: #67B437; }
+.bg-saylani { background-color: #67B437; }
+.border-saylani { border-color: #67B437; }
+.ring-saylani { ring-color: #67B437; }
